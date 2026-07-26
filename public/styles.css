@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  --text: #f7f3ea;
+  --muted: #bec7d2;
+  --accent: #eebd74;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 280px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0b111b;
+  color: var(--text);
+}
+
+.countdown-page {
+  --image-brightness: 0.86;
+  --image-saturation: 0.9;
+  --shade-top: 0.42;
+  --shade-middle: 0.6;
+  --shade-bottom: 0.76;
+  --sky-wash: 0;
+  --warm-wash: 0;
+  --vignette: 0.26;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 5rem);
+  background: #0b111b;
+}
+
+.countdown-page::before,
+.countdown-page::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.countdown-page::before {
+  inset: -1%;
+  background-image: url("/assets/horizon.webp");
+  background-position: center;
+  background-size: cover;
+  filter: brightness(var(--image-brightness)) saturate(var(--image-saturation));
+  transition: filter 1s linear;
+}
+
+.countdown-page::after {
+  background: linear-gradient(
+      180deg,
+      rgb(159 205 236 / var(--sky-wash)) 0%,
+      rgb(239 204 139 / var(--warm-wash)) 72%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(5 10 18 / var(--shade-top)) 0%,
+      rgb(5 10 18 / var(--shade-middle)) 48%,
+      rgb(5 10 18 / var(--shade-bottom)) 100%
+    ),
+    radial-gradient(circle at center, transparent 20%, rgb(0 0 0 / var(--vignette)) 100%);
+  transition: background 1s linear;
+}
+
+.countdown-content {
+  width: 100%;
+  max-width: 72rem;
+  min-width: 0;
+  text-align: center;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 44%);
+  animation: reveal 700ms ease-out both;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: clamp(0.72rem, 1.3vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.92;
+}
+
+.complete-message {
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  line-height: 1;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: clamp(3rem, 8vh, 6rem);
+}
+
+.countdown-unit {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 0.7rem;
+  padding-top: clamp(1.1rem, 2vw, 1.6rem);
+  border-top: 1px solid rgb(255 255 255 / 38%);
+}
+
+.countdown-unit::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.countdown-value {
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.countdown-label {
+  color: var(--muted);
+  font-size: clamp(0.68rem, 1.2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.timezone {
+  margin: clamp(2.2rem, 6vh, 4rem) 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .countdown-page {
+    padding: 2rem clamp(1.25rem, 6vw, 2rem);
+  }
+
+  .countdown-page::before {
+    background-position: 54% center;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+    width: 100%;
+    max-width: 24rem;
+    margin: clamp(2.5rem, 7vh, 4rem) auto 0;
+  }
+
+  .countdown-value {
+    font-size: clamp(3rem, 18vw, 4.6rem);
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .countdown-page {
+    padding-block: 1.25rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  .countdown {
+    margin-top: 2rem;
+  }
+
+  .timezone {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-content {
+    animation: none;
+  }
+}

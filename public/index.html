@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b111b">
+    <meta
+      name="description"
+      content="A live countdown to June 1, 2027, in your local timezone."
+    >
+    <link rel="preload" href="/assets/horizon.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Freedom</title>
+  </head>
+  <body>
+    <main class="countdown-page">
+      <div class="countdown-content">
+        <div id="countdown-view">
+          <p class="eyebrow">June 1, 2027</p>
+          <h1>Freedom</h1>
+
+          <time
+            class="countdown"
+            id="countdown"
+            datetime="2027-06-01T00:00:00"
+            aria-label="Countdown loading"
+          >
+            <span class="countdown-unit">
+              <span class="countdown-value" data-unit="days" aria-hidden="true">000</span>
+              <span class="countdown-label">Days</span>
+            </span>
+            <span class="countdown-unit">
+              <span class="countdown-value" data-unit="hours" aria-hidden="true">00</span>
+              <span class="countdown-label">Hours</span>
+            </span>
+            <span class="countdown-unit">
+              <span class="countdown-value" data-unit="minutes" aria-hidden="true">00</span>
+              <span class="countdown-label">Minutes</span>
+            </span>
+            <span class="countdown-unit">
+              <span class="countdown-value" data-unit="seconds" aria-hidden="true">00</span>
+              <span class="countdown-label">Seconds</span>
+            </span>
+          </time>
+
+          <p class="timezone" id="timezone">Your local time</p>
+        </div>
+
+        <h1 class="complete-message" id="complete-message" aria-live="polite" hidden>
+          Freedom is here.
+        </h1>
+      </div>
+    </main>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
