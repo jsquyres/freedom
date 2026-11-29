@@ -1,0 +1,69 @@
+name: Update dependencies
+
+on:
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-dependencies
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Update nginx base image digest
+        id: nginx
+        run: |
+          set -euo pipefail
+          digest="$(docker buildx imagetools inspect nginx:alpine --format '{{.Manifest.Digest}}')"
+          if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Unexpected digest for nginx:alpine: '$digest'"
+            exit 1
+          fi
+          sed -i -E "s|^FROM nginx:alpine(@sha256:[0-9a-f]{64})?$|FROM nginx:alpine@${digest}|" Dockerfile
+          grep -qx "FROM nginx:alpine@${digest}" Dockerfile
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push changes
+        id: commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Dependencies are already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update nginx:alpine base image" \
+            -m "Pin nginx:alpine to ${{ steps.nginx.outputs.digest }}."
+          git push origin HEAD
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, but
+      # workflow_dispatch events do, so explicitly start the publish workflow.
+      - name: Build and publish new image
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run publish-container.yml \
+            --repo "${{ github.repository }}" \
+            --ref "${{ github.event.repository.default_branch }}"
+          echo "Started publish-container.yml on ${{ github.event.repository.default_branch }}." >> "$GITHUB_STEP_SUMMARY"

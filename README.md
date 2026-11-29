@@ -46,3 +46,7 @@ exposes `GET /healthz` for health checks, and automatically starts again when th
 Docker daemon restarts unless it was explicitly stopped. Pushes to `main`, version
 tags, and manual workflow runs publish the image to
 `ghcr.io/jsquyres/freedom`.
+
+The `nginx:alpine` base image is pinned by digest. A weekly (and manually
+runnable) workflow checks for a newer digest; when one exists, it commits the
+updated pin to `main` and publishes a fresh image.
