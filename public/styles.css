@@ -218,3 +218,301 @@ h1 {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Celebration: added by celebration.js once the countdown is complete.
+   ------------------------------------------------------------------------ */
+
+.is-celebrating .countdown-content {
+  position: relative;
+  z-index: 1;
+}
+
+.is-celebrating .complete-message {
+  animation: tada 4.5s ease-in-out 1s infinite;
+}
+
+.celebration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.celebration > * {
+  position: absolute;
+  z-index: 0;
+}
+
+.party-lights {
+  inset: -50%;
+  background:
+    radial-gradient(circle at 30% 32%, rgb(255 77 109 / 50%), transparent 18%),
+    radial-gradient(circle at 70% 34%, rgb(76 201 240 / 50%), transparent 18%),
+    radial-gradient(circle at 42% 70%, rgb(255 209 102 / 50%), transparent 18%),
+    radial-gradient(circle at 68% 68%, rgb(179 136 255 / 50%), transparent 18%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: spin 20s linear infinite;
+}
+
+.disco {
+  top: 0;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  margin-left: -1.5rem;
+  transform-origin: top center;
+  animation: swing 3s ease-in-out infinite alternate;
+}
+
+.disco::before {
+  width: 2px;
+  height: clamp(1.5rem, 7vh, 4.5rem);
+  background: rgb(255 255 255 / 70%);
+  content: "";
+}
+
+.disco-ball {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 18px rgb(255 255 255 / 85%));
+}
+
+.sparkle {
+  top: var(--y);
+  left: var(--x);
+  font-size: var(--size);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.balloon {
+  bottom: -6rem;
+  left: var(--x);
+  font-size: var(--size);
+  filter: hue-rotate(var(--hue)) saturate(1.2);
+  animation: rise var(--duration) linear var(--delay) infinite;
+}
+
+.balloon-body {
+  display: inline-block;
+  animation: sway var(--sway) ease-in-out infinite alternate;
+}
+
+.unicorn-parade {
+  right: 0;
+  bottom: clamp(0.75rem, 4vh, 2.5rem);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 4vw, 3rem);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+}
+
+.dancer {
+  display: inline-block;
+  animation: dance 0.75s ease-in-out var(--delay) infinite alternate;
+}
+
+.dancer-body {
+  display: inline-block;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 30%));
+}
+
+.dancer:nth-child(even) .dancer-body {
+  scale: -1 1;
+}
+
+.popper {
+  bottom: 0.75rem;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.popper-left {
+  left: 0.75rem;
+}
+
+.popper-right {
+  right: 0.75rem;
+  scale: -1 1;
+}
+
+.galloper {
+  bottom: clamp(6rem, 24vh, 14rem);
+  left: 0;
+  display: flex;
+  align-items: center;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  animation: gallop 15s linear 2s infinite both;
+}
+
+.rainbow-trail {
+  width: clamp(8rem, 35vw, 28rem);
+  height: 0.55em;
+  margin-right: -0.25em;
+  border-radius: 0.3em;
+  background: linear-gradient(
+    180deg,
+    #ff4d4d 0 16.66%,
+    #ff9f43 16.66% 33.33%,
+    #ffd93d 33.33% 50%,
+    #6bcb77 50% 66.66%,
+    #4d96ff 66.66% 83.33%,
+    #9b5de5 83.33% 100%
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%);
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
+}
+
+.galloper-body {
+  display: inline-block;
+  scale: -1 1;
+  animation: bob 0.3s ease-in-out infinite alternate;
+}
+
+.confetti {
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes tada {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+
+  75%,
+  85% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  80%,
+  90% {
+    transform: scale(1.06) rotate(2deg);
+  }
+
+  95% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-9deg);
+  }
+
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(25deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100vh - 12rem));
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-12px) rotate(-7deg);
+  }
+
+  to {
+    transform: translateX(12px) rotate(7deg);
+  }
+}
+
+@keyframes dance {
+  0% {
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  50% {
+    transform: translateY(-38%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+}
+
+@keyframes gallop {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  45%,
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  to {
+    transform: translateY(-14%) rotate(5deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .dancer:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .disco,
+  .galloper {
+    display: none;
+  }
+
+  .unicorn-parade {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration *,
+  .is-celebrating .complete-message {
+    animation: none !important;
+  }
+
+  .balloon {
+    transform: translateY(calc(var(--rest) * -1));
+  }
+
+  .galloper {
+    display: none;
+  }
+}

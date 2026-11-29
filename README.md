@@ -17,6 +17,10 @@ For visual testing, add `?date=YYYYMMDD` to freeze the browser-local date at
 midnight. For example, `?date=20270101` previews January 1, 2027, and
 `?date=20270601` previews the completed state. Invalid dates are ignored.
 
+Once the countdown completes, the page loads `celebration.js`, which adds party
+effects (dancing unicorns, confetti, fireworks, balloons, and more). Visitors
+who prefer reduced motion see a still version.
+
 ## Container
 
 Pull the latest published image from GitHub Container Registry:
