@@ -66,6 +66,15 @@
     return { days, hours, minutes, seconds };
   };
 
+  let celebrationLoaded = false;
+  const startCelebration = () => {
+    if (celebrationLoaded) return;
+    celebrationLoaded = true;
+    const script = document.createElement("script");
+    script.src = "/celebration.js";
+    document.body.append(script);
+  };
+
   const render = () => {
     const now = getNow();
     updateDaylight(now);
@@ -73,6 +82,7 @@
     if (now >= target) {
       countdownView.hidden = true;
       completeMessage.hidden = false;
+      startCelebration();
       return;
     }
 
